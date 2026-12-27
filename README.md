@@ -4,7 +4,11 @@ A project timeline for React apps, with critical path and automatic dates. When 
 
 **Try it:** https://odeyshus.github.io/slipdays/
 
-Slipdays is not on sale yet. This repository holds the demo page only, not the source code.
+**Compare it:** [prices and features next to SVAR, DHTMLX, Bryntum and Syncfusion](https://odeyshus.github.io/slipdays/compare.html)
+
+**Read the guide:** [guide.md](guide.md)
+
+Slipdays is not on sale yet, and the trial package in the guide is not on npm yet. This repository holds the demo page and guide only, not the source code.
 
 Questions and bug reports are welcome in [Issues](https://github.com/odeyshus/slipdays/issues).
 
