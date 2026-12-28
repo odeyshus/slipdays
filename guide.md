@@ -2,6 +2,12 @@
 
 A project timeline with critical path and automatic dates. When one task moves, every task that waits for it moves too, and weekends are skipped.
 
+![A house plan: the foundation runs 3 days late and the finish moves to 15 February](https://raw.githubusercontent.com/odeyshus/slipdays/main/chart.png)
+
+**[Drag the bars in the live demo](https://odeyshus.github.io/slipdays/)**, no signup.
+
+The trial is free, has every feature and never runs out. It shows a small trial line and is for testing only. To use it in a live product, a licence is $499 a year, or $299 a year for the first 10 teams.
+
 ## Install
 
 **The trial is not on npm yet, so the command below does not work yet.**
