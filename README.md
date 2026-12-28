@@ -2,13 +2,13 @@
 
 A project timeline for React apps, with critical path and automatic dates. When one job runs late, every job that waits for it moves too.
 
-**Try it:** https://odeyshus.github.io/slipdays/
+**Try it:** https://slipdays.pages.dev/
 
-**Compare it:** [prices and features next to SVAR, DHTMLX, Bryntum and Syncfusion](https://odeyshus.github.io/slipdays/compare.html)
+**Compare it:** [prices and features next to SVAR, DHTMLX, Bryntum and Syncfusion](https://slipdays.pages.dev/compare)
 
 **Read the guide:** [guide.md](guide.md)
 
-**Buy it:** see the price on the [demo page](https://odeyshus.github.io/slipdays/).
+**Buy it:** see the price on the [demo page](https://slipdays.pages.dev/).
 
 The trial package in the guide is not on npm yet. This repository holds the demo page and guide only, not the source code.
 

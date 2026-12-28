@@ -4,7 +4,7 @@ A project timeline with critical path and automatic dates. When one task moves, 
 
 ![A house plan: the foundation runs 3 days late and the finish moves to 15 February](https://raw.githubusercontent.com/odeyshus/slipdays/main/chart.png)
 
-**[Drag the bars in the live demo](https://odeyshus.github.io/slipdays/)**, no signup.
+**[Drag the bars in the live demo](https://slipdays.pages.dev/)**, no signup.
 
 The trial is free, has every feature and never runs out. It shows a small trial line and is for testing only. To use it in a live product, a licence is $499 a year, or $299 a year for the first 10 teams.
 
@@ -166,7 +166,7 @@ Arrow left and right move a task by one working day. Hold Shift to change its le
 
 ## Licence
 
-The trial is free, and for testing only. It may not be used in a live product. The terms are in `LICENSE.md`. See https://odeyshus.github.io/slipdays/ for the paid version.
+The trial is free, and for testing only. It may not be used in a live product. The terms are in `LICENSE.md`. See https://slipdays.pages.dev/ for the paid version.
 
 ## What it does not do
 
