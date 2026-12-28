@@ -10,7 +10,9 @@ A project timeline for React apps, with critical path and automatic dates. When 
 
 **Buy it:** see the price on the [demo page](https://slipdays.pages.dev/).
 
-The trial package in the guide is not on npm yet. This repository holds the demo page and guide only, not the source code.
+**Try it in your own app:** `npm install slipdays@npm:slipdays-trial`
+
+This repository holds the demo page and guide only, not the source code.
 
 Questions and bug reports are welcome in [Issues](https://github.com/odeyshus/slipdays/issues).
 
