@@ -1,3 +1,5 @@
+<img src="logo.png" width="72" alt="Slipdays logo">
+
 # Slipdays
 
 A Gantt chart for React apps, free and paid. In the paid version, when one job runs late, every job that waits for it moves too.
