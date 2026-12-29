@@ -2,22 +2,72 @@
 
 # Slipdays
 
-A Gantt chart for React apps, free and paid. In the paid version, when one job runs late, every job that waits for it moves too.
+A Gantt chart you put inside your own React app. There's a free version on npm. In the paid version, when one task runs late, every task that waits for it moves too, and you see the new launch date.
 
-**Try it:** https://slipdays.pages.dev/
+![The API task is dragged three days later. The tasks after it move, and the launch goes from 21 January to 26 January.](late-task.gif)
 
-**Compare it:** [prices and features next to SVAR, DHTMLX, Bryntum and Syncfusion](https://slipdays.pages.dev/compare)
+**[Try it in your browser](https://slipdays.pages.dev/)**, no signup.
 
-**Read the guide:** [guide.md](guide.md)
+## Free or paid
 
-**Buy it:** see the price on the [demo page](https://slipdays.pages.dev/).
+The free version draws the plan, with every task in one colour. The paid version also works out the dates and shows in orange which tasks decide the launch.
 
-**Put it in your own app, free:** `npm install slipdays`
+![In the free version, a late task leaves the others where they were. In the paid version, they move by themselves.](free-and-paid.png)
 
-The free version draws the plan: drag tasks, link them, group them and show percent done. You can use it in live products, and it shows a small "Made with Slipdays" line. The paid version also works out the dates: later tasks move when one is late, and it shows the critical path, spare days, holidays and undo.
+| | Free | Paid |
+|---|---|---|
+| Use it in live products | Yes | Yes |
+| Drag, link, zoom, weekends | Yes | Yes |
+| Subtasks and percent done | Yes | Yes |
+| Later tasks move when one is late | No | Yes |
+| Critical path and spare days | No | Yes |
+| Holidays | No | Yes |
+| Undo and redo | No | Yes |
+| "Made with Slipdays" line | Always shown | Removed |
+| Source code, updates and email help | No | Yes |
 
-This repository holds the demo page and guide only, not the source code.
+[See the price](https://slipdays.pages.dev/#price), or [compare it with SVAR, DHTMLX, Bryntum and Syncfusion](https://slipdays.pages.dev/compare).
 
-Questions and bug reports are welcome in [Issues](https://github.com/odeyshus/slipdays/issues).
+## Put it in your app
 
-Copyright 2026 Emmanuel Odey. All rights reserved. The free npm package has its own licence. No other licence is given to copy or reuse the Slipdays code. The page also contains React and the Archivo font, which have their own licences: see `THIRD-PARTY.txt`.
+You need React 18 or newer.
+
+```sh
+npm install slipdays
+```
+
+```tsx
+import { Gantt, useProject } from "slipdays";
+import "slipdays/gantt.css";
+
+export function Plan() {
+  const project = useProject({
+    tasks: [
+      { id: "api", name: "API", duration: 6, start: "2027-01-04" },
+      { id: "app", name: "App", duration: 7, start: "2027-01-12" },
+    ],
+    links: [{ from: "api", to: "app" }],
+  });
+
+  return (
+    <div style={{ height: 400 }}>
+      <Gantt
+        start="2027-01-04"
+        tasks={project.tasks}
+        links={project.links}
+        onTaskChange={project.changeTask}
+        onLinkAdd={project.addLink}
+        onLinkRemove={project.removeLink}
+      />
+    </div>
+  );
+}
+```
+
+The same code works in both versions. The [guide](guide.md) covers the rest.
+
+## Questions and bugs
+
+Open an [issue](https://github.com/odeyshus/slipdays/issues). This repository holds the guide and pictures, not the source code.
+
+Copyright 2026 Emmanuel Odey. All rights reserved. The free npm package has its own licence. No other licence is given to copy or reuse the Slipdays code. Licences for other people's work are in `THIRD-PARTY.txt`.
