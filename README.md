@@ -1,6 +1,6 @@
 # Slipdays
 
-A project timeline for React apps, with critical path and automatic dates. When one job runs late, every job that waits for it moves too.
+A Gantt chart for React apps, free and paid. In the paid version, when one job runs late, every job that waits for it moves too.
 
 **Try it:** https://slipdays.pages.dev/
 
@@ -10,10 +10,12 @@ A project timeline for React apps, with critical path and automatic dates. When 
 
 **Buy it:** see the price on the [demo page](https://slipdays.pages.dev/).
 
-**Try it in your own app:** `npm install slipdays@npm:slipdays-trial`
+**Put it in your own app, free:** `npm install slipdays`
+
+The free version draws the plan: drag tasks, link them, group them and show percent done. You can use it in live products, and it shows a small "Made with Slipdays" line. The paid version also works out the dates: later tasks move when one is late, and it shows the critical path, spare days, holidays and undo.
 
 This repository holds the demo page and guide only, not the source code.
 
 Questions and bug reports are welcome in [Issues](https://github.com/odeyshus/slipdays/issues).
 
-Copyright 2026 Emmanuel Odey. All rights reserved. No licence is given to copy or reuse the Slipdays code. The page also contains React and the Archivo font, which have their own licences: see `THIRD-PARTY.txt`.
+Copyright 2026 Emmanuel Odey. All rights reserved. The free npm package has its own licence. No other licence is given to copy or reuse the Slipdays code. The page also contains React and the Archivo font, which have their own licences: see `THIRD-PARTY.txt`.

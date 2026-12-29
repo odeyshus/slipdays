@@ -1,26 +1,36 @@
-# Slipdays trial
+# Slipdays
 
 A project timeline with critical path and automatic dates. When one task moves, every task that waits for it moves too, and weekends are skipped.
 
-![A house plan: the foundation runs 3 days late and the finish moves to 15 February](https://raw.githubusercontent.com/odeyshus/slipdays/main/chart.png)
-
-**[Drag the bars in the live demo](https://slipdays.pages.dev/)**, no signup.
-
-The trial is free, has every feature and never runs out. It shows a small trial line and is for testing only. To use it in a live product, a licence is $499 a year, or $299 a year for the first 10 teams.
-
 ## Install
 
-**The trial is not on npm yet, so the command below does not work yet.**
-
-You need React 18 or newer.
+You need React 18 or newer. The free version is on npm:
 
 ```sh
-npm install slipdays@npm:slipdays-trial
+npm install slipdays
 ```
 
-This installs the trial under the name `slipdays`. If you buy a licence, you swap the package and your code stays the same.
+If you buy a licence, install the file you downloaded instead. Your code stays the same.
 
-Every feature works and there is no end date. The chart has a line under it that says it is the trial, and `schedule` prints one notice.
+```sh
+npm install ./slipdays-1.1.0.tgz
+```
+
+## Free or paid
+
+| | Free | Paid |
+|---|---|---|
+| Use it in live products | Yes | Yes |
+| Drag, link, zoom, weekends | Yes | Yes |
+| Subtasks and percent done | Yes | Yes |
+| Later tasks move when one is late | No | Yes |
+| Critical path and spare days | No | Yes |
+| Holidays | No | Yes |
+| Undo and redo | No | Yes |
+| "Made with Slipdays" line | Always shown | Removed |
+| Source code, updates and email help | No | Yes |
+
+In the free version each task sits on its own `start` date and links do not move it. The rest of this guide describes the paid version. Where the table says No, that part does not work in the free one.
 
 ## First chart
 
@@ -31,10 +41,10 @@ import "slipdays/gantt.css";
 export function Plan() {
   const project = useProject({
     tasks: [
-      { id: "found", name: "Foundation", duration: 5 },
-      { id: "walls", name: "Walls", duration: 6 },
+      { id: "api", name: "API", duration: 6, start: "2027-01-04" },
+      { id: "app", name: "App", duration: 7, start: "2027-01-12" },
     ],
-    links: [{ from: "found", to: "walls" }],
+    links: [{ from: "api", to: "app" }],
   });
 
   return (
@@ -78,6 +88,22 @@ import { schedule } from "slipdays/engine";
 | `name` | Shown on the left |
 | `duration` | Whole working days. `0` makes a milestone |
 | `start` | Optional `YYYY-MM-DD`. The task will not start before it, but a link can push it later |
+| `progress` | Optional percent done, `0` to `100`. It fills the bar |
+| `parent` | Optional id of the group the task is in |
+
+### Subtasks and percent done
+
+Give a task the id of another task as its `parent`, and that other task becomes a group. The chart draws the group above its tasks. A group works out its own dates and percent done from what is inside it, and longer tasks count for more. Click a group to close or open it.
+
+```ts
+tasks: [
+  { id: "house", name: "House", duration: 0 },
+  { id: "wire", name: "Wiring", duration: 5, parent: "house", progress: 60 },
+  { id: "pipe", name: "Plumbing", duration: 4, parent: "house" },
+]
+```
+
+A group cannot be dragged or linked. Move or link the tasks inside it.
 
 ## Links
 
@@ -119,7 +145,7 @@ To delete a link, click it and press the cross, or press Delete.
 
 ## Bad data
 
-If links form a loop or point to a missing task, the chart leaves those links out, draws the rest, and shows a warning above the chart. Dates can be wrong until the data is fixed. `onLinkProblems` tells your app which links were left out and why.
+If links form a loop, or point to a group or a missing task, the chart leaves those links out, draws the rest, and shows a warning above the chart. Dates can be wrong until the data is fixed. `onLinkProblems` tells your app which links were left out and why.
 
 Two tasks with the same id, a date that is not real, or a duration that is not a whole number cannot be drawn at all. The chart shows a message that says what is wrong, and the rest of your page keeps working. The same holds for a duration or lag beyond about a hundred years, or a date that far away: the chart refuses it instead of locking up. So data from an outside source cannot freeze the page with one huge number.
 
@@ -135,14 +161,14 @@ import { schedule, CycleError } from "slipdays/engine";
 try {
   const plan = schedule({ start: "2027-01-04", tasks, links });
   plan.finishDate;                  // "2027-02-10"
-  plan.tasks.get("walls")?.slack;   // working days it can slip
-  plan.tasks.get("walls")?.critical;
+  plan.tasks.get("app")?.slack;     // working days it can slip
+  plan.tasks.get("app")?.critical;
 } catch (e) {
   if (e instanceof CycleError) console.log(e.path); // the tasks that wait for each other
 }
 ```
 
-`schedule` throws if links form a loop, a link points to a missing task, two tasks share an id, a date is not real, or a duration is not a whole number. To take bad links out first, use `sortOutLinks`, which is also in `slipdays/engine`.
+`schedule` throws if links form a loop, a link points to a group or a missing task, a percent is not from 0 to 100, two tasks share an id, a date is not real, or a duration is not a whole number. To take bad links out first, use `sortOutLinks`, which is also in `slipdays/engine`.
 
 ## Colours
 
@@ -162,12 +188,16 @@ Load these after `gantt.css`.
 
 ## Keyboard
 
-Arrow left and right move a task by one working day. Hold Shift to change its length. Arrow up and down go to the next task. Delete removes the selected link.
+Arrow left and right move a task by one working day. Hold Shift to change its length. Arrow up and down go to the next task. On a group, left closes it and right opens it. Delete removes the selected link.
+
+Escape while dragging puts the task or link back.
 
 ## Licence
 
-The trial is free, and for testing only. It may not be used in a live product. The terms are in `LICENSE.md`. See https://slipdays.pages.dev/ for the paid version.
+The free version may be used in any number of products, as long as the "Made with Slipdays" line stays. A paid licence covers one product, up to 5 developers and any number of customers. It is paid yearly. If you cancel, you keep the version you have. The full terms are in `LICENSE.md`.
 
-## What it does not do
+## What it is for
 
-No resource planning, hours, baselines, PDF export, Microsoft Project files or shared editing. A link's type and lag cannot be changed on the chart itself. Links can be removed with the keyboard, but drawing one needs a mouse or touch. It has not been tested with a screen reader or on a real phone.
+Slipdays puts a project plan inside your own app: tasks, subtasks, percent done, links, critical path, and dates that update when something moves. Link types, lag and percent done come from your data. Your users draw links with a mouse or a finger.
+
+It stays small by leaving out resource planning, hours, baselines, PDF export, Microsoft Project files and shared editing. Users can remove a link with the keyboard, but not draw one. It has not been tested with a screen reader or on a real phone yet.
