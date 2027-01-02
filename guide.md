@@ -13,7 +13,7 @@ npm install slipdays
 If you buy a licence, install the file you downloaded instead. Your code stays the same.
 
 ```sh
-npm install ./slipdays-1.1.0.tgz
+npm install ./slipdays-2.0.0.tgz
 ```
 
 ## Free or paid
@@ -23,7 +23,8 @@ npm install ./slipdays-1.1.0.tgz
 | Use it in live products | Yes | Yes |
 | Drag, link, zoom, weekends | Yes | Yes |
 | Subtasks and percent done | Yes | Yes |
-| Later tasks move when one is late | No | Yes |
+| Warns when linked tasks clash | No | Yes |
+| Moves later tasks for you | No | Yes, one setting |
 | Critical path and spare days | No | Yes |
 | Holidays | No | Yes |
 | Undo and redo | No | Yes |
@@ -87,7 +88,7 @@ import { schedule } from "slipdays/engine";
 | `id` | Unique text |
 | `name` | Shown on the left |
 | `duration` | Whole working days. `0` makes a milestone |
-| `start` | Optional `YYYY-MM-DD`. The task will not start before it, but a link can push it later |
+| `start` | Optional `YYYY-MM-DD`. The task starts on this day. Without it, the task goes where its links put it, or on the first day of the project |
 | `progress` | Optional percent done, `0` to `100`. It fills the bar |
 | `parent` | Optional id of the group the task is in |
 
@@ -133,15 +134,43 @@ A few things worth knowing, so a date is never a surprise:
 | `tasks`, `links` | Your data |
 | `calendar` | `{ workdays: [1, 2, 3, 4, 5], holidays: ["2027-01-01"] }`. Sunday is `0`. Keep this object outside your component so it is not rebuilt on every render |
 | `zoom` | `"day"`, `"week"` or `"month"` |
+| `autoShift` | Off unless you turn it on. Later tasks then move by themselves. See "Clashes" |
 | `onTaskChange(id, change)` | The user moved or resized a task |
 | `onLinkAdd(link)` | The user drew a link |
 | `onLinkRemove(link)` | The user deleted a link. Without this, links cannot be selected |
 | `onLinkProblems(problems)` | Your data has links that cannot be used. See below |
+| `onClashes(clashes)` | The list of clashes changed. Not called with `autoShift` on. An empty list means they are all fixed |
 | `onRefuse(message)` | A link was refused, with the reason in words |
 
 Leave out `onTaskChange`, `onLinkAdd` and `onLinkRemove` and the chart will not change.
 
 To delete a link, click it and press the cross, or press Delete.
+
+## Clashes
+
+A task with its own `start` date stays on it. When that is too early for a link, the chart marks the link and both of its tasks, and `onClashes` gives your app the list:
+
+```tsx
+<Gantt start="2027-01-04" tasks={tasks} links={links} onClashes={setClashes} />
+```
+
+```ts
+[{ link: { from: "design", to: "build" }, days: 2, earliestStart: "2027-01-11" }]
+```
+
+`days` is how many working days too early the task starts. `earliestStart` is the first day that would fix that link. If a task has several clashes, use the latest one.
+
+A task without a `start` date has nothing to clash with, so it goes where its links put it. Dragging a task gives it a `start` date.
+
+### Move later tasks automatically
+
+```tsx
+<Gantt start="2027-01-04" tasks={tasks} links={links} autoShift />
+```
+
+A late task then moves every task that waits for it, and a `start` date only means "not before this day".
+
+A link is not drawn while one of its tasks is inside a closed group, but it is still in the list. Without the chart, call `schedule` and read `clashes`, or pass it `autoShift: true`. Change the colour with `--gx-clash`.
 
 ## Bad data
 
