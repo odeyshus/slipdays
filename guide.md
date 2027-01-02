@@ -1,6 +1,6 @@
 # Slipdays
 
-A project timeline with critical path and automatic dates. When one task moves, every task that waits for it moves too, and weekends are skipped.
+A project timeline with critical path and automatic dates. Linked tasks that clash are marked on the chart. Turn on `autoShift` and every later task moves by itself. Weekends are skipped.
 
 ## Install
 
