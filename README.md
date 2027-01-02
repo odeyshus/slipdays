@@ -2,7 +2,7 @@
 
 # Slipdays
 
-A Gantt chart you put inside your own React app. There's a free version on npm. In the paid version, when one task runs late, every task that waits for it moves too, and you see the new launch date.
+A Gantt chart you put inside your own React app. There's a free version on npm. The paid version warns you when linked tasks clash. Turn on one setting and every later task moves too, so you see the new launch date.
 
 ![The API task is dragged three days later. The tasks after it move, and the launch goes from 21 January to 26 January.](late-task.gif)
 
@@ -19,7 +19,8 @@ The free version draws the plan, with every task in one colour. The paid version
 | Use it in live products | Yes | Yes |
 | Drag, link, zoom, weekends | Yes | Yes |
 | Subtasks and percent done | Yes | Yes |
-| Later tasks move when one is late | No | Yes |
+| Warns when linked tasks clash | No | Yes |
+| Later tasks move when one is late | No | Yes, one setting |
 | Critical path and spare days | No | Yes |
 | Holidays | No | Yes |
 | Undo and redo | No | Yes |
